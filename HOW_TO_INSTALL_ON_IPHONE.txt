@@ -1,0 +1,22 @@
+CJ & OWEN'S BIG ADVENTURE - ON IPHONE / IPAD
+
+OPTION 1 - INSTALL THE IPHONE APP (free Apple ID, needs a computer + USB cable)
+  1. On a Windows or Mac computer, download CJ-and-Owen-Adventure.ipa from this repo's Releases page
+     (the newest release at the top).
+  2. Install Sideloadly from https://sideloadly.io
+     (Windows: also install iTunes and iCloud from Apple's website, NOT the Microsoft Store versions.)
+  3. Plug in the iPhone, tap "Trust This Computer" on the phone.
+  4. Open Sideloadly, drag CJ-and-Owen-Adventure.ipa into it, type your Apple ID email, press Start.
+     Enter your Apple ID password / 2-factor code if it asks. (Using a spare Apple ID is fine.)
+  5. On the iPhone: Settings > General > VPN & Device Management > tap your Apple ID > Trust.
+     On iOS 16 or newer also turn on Settings > Privacy & Security > Developer Mode (the phone restarts).
+  6. Open CJ & Owen.
+  Limits of a free Apple ID: the app stops opening after 7 days. Just repeat step 4 (don't delete the app first,
+  so the saves stay). Max 3 sideloaded apps at once, so this and Twin Bridge City together use 2 of them.
+
+OPTION 2 - PLAY IN SAFARI (free, no computer)
+  Put the game folder on any web host (for example Netlify Drop), open the link in Safari,
+  tap Share > Add to Home Screen.
+
+ANDROID TABLETS
+  Download CJ-and-Owen-Adventure.apk from the same release and open it on the tablet.

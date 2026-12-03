@@ -1,0 +1,53 @@
+name: Build iPhone app
+
+# Builds an unsigned IPA (Sideloadly / AltStore sign it with your Apple ID at install time)
+# and puts it, with the Android APK, on a GitHub release.
+# GitHub's free Mac machines are sometimes busy; if this gets cancelled, re-run it from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15-intel  # arm64 Macs are often full; Intel ones are free more often
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Generate the Xcode project
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build the iPhone app
+        working-directory: ios
+        run: |
+          xcodebuild -project CJOwen.xcodeproj -scheme CJOwen -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package the IPA
+        run: |
+          APP=$(find ios/build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          test -f "$APP/game/index.html"   # the game must be inside the app
+          mkdir -p Payload && cp -R "$APP" Payload/
+          zip -qry CJ-and-Owen-Adventure.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: CJ-and-Owen-Adventure.ipa
+      - name: Publish a release with the IPA and the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep MARKETING_VERSION ios/project.yml | head -1 | sed 's/[^0-9.]//g')
+          TAG="v$VER-build${{ github.run_number }}"
+          gh release create "$TAG" CJ-and-Owen-Adventure.ipa android/CJ-and-Owen-Adventure.apk \
+            --title "CJ & Owen's Big Adventure $VER" \
+            --notes "iPhone: CJ-and-Owen-Adventure.ipa (install with Sideloadly, see HOW_TO_INSTALL_ON_IPHONE.txt). Android tablets: CJ-and-Owen-Adventure.apk."

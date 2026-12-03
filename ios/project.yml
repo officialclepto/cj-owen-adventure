@@ -1,0 +1,30 @@
+name: CJOwen
+options:
+  bundleIdPrefix: com.cjowen
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    MARKETING_VERSION: "2.2"
+    CURRENT_PROJECT_VERSION: "13"
+targets:
+  CJOwen:
+    type: application
+    platform: iOS
+    sources:
+      - path: CJOwen
+      # the game itself (the same index.html as the Android app and the web version)
+      - path: ../game
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cjowen.bigadventure
+        PRODUCT_NAME: CJOwen
+        INFOPLIST_FILE: CJOwen/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGN_IDENTITY: ""
+        GENERATE_INFOPLIST_FILE: "NO"
